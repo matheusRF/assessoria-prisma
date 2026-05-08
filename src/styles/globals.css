@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #fbf9f5;
+    color: #1a1614;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(161, 74, 13, 0.22);
+    color: #1a1614;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f5efe6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a14a0d, #5f2b19);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #c95f1a, #a14a0d);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Yeseva One", serif;
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-prisma {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  .heading-display {
+    @apply font-display leading-[1.05] tracking-tight;
+  }
+
+  .text-gradient-copper {
+    background: linear-gradient(135deg, #c95f1a 0%, #a14a0d 50%, #5f2b19 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #a14a0d 0%, #5f2b19 50%, #27363f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .surface-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px) saturate(120%);
+    border: 1px solid rgba(58, 50, 44, 0.08);
+  }
+
+  .surface-card-warm {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(245, 239, 230, 0.85) 100%
+    );
+    border: 1px solid rgba(161, 74, 13, 0.12);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           bg-prisma-copper px-7 py-3.5 text-sm font-semibold uppercase
+           tracking-widest text-prisma-paper transition-all duration-300
+           hover:bg-prisma-copper-light hover:shadow-glow hover:-translate-y-0.5
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-prisma-copper focus-visible:ring-offset-2
+           focus-visible:ring-offset-prisma-paper;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           bg-[#25D366] px-7 py-3.5 text-sm font-semibold uppercase
+           tracking-widest text-white transition-all duration-300
+           hover:bg-[#1faf52] hover:shadow-soft hover:-translate-y-0.5
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-[#25D366] focus-visible:ring-offset-2
+           focus-visible:ring-offset-prisma-paper;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           border border-prisma-ink/20 bg-white/40 px-7 py-3.5 text-sm
+           font-semibold uppercase tracking-widest text-prisma-ink-soft
+           backdrop-blur-sm transition-all duration-300
+           hover:border-prisma-copper hover:bg-white hover:text-prisma-copper
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-prisma-copper;
+  }
+
+  .section {
+    @apply relative py-20 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.3em]
+           text-prisma-copper;
+  }
+}
+
+@layer utilities {
+  .soft-bg {
+    background-image:
+      radial-gradient(
+        ellipse 70% 60% at 25% 30%,
+        rgba(232, 147, 102, 0.25) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 70% at 80% 70%,
+        rgba(160, 180, 198, 0.28) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 80% 80% at 50% 50%,
+        rgba(245, 239, 230, 1) 0%,
+        rgba(251, 249, 245, 1) 70%
+      );
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .divider-soft {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(161, 74, 13, 0.2),
+      transparent
+    );
+  }
+}
